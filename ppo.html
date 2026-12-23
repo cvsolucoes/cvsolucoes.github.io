@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PPO · Painel de Predição Operacional</title>
+<meta name="description" content="PPO, Painel de Predição Operacional da CVS: saiba quando sua equipe vai sobrecarregar, antes que aconteça.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+
+<header><nav class="wrap" aria-label="Principal">
+<a class="brand" href="index.html"><span class="mark"><svg viewBox="18 20 84 90" width="22" height="24" aria-hidden="true"><path fill="#fff" fill-rule="evenodd" d="M20 22H100L60 108Z M46 48a14 14 0 1 0 28 0a14 14 0 1 0-28 0Z"/></svg></span><span><b>CVS</b><small>PPO · Painel de Predição Operacional</small></span></a>
+<div class="menu">
+<a href="#metodo">Método</a>
+<a href="#nr1">NR-1</a>
+<a href="index.html">Site da CVS</a>
+<a href="#contato">Contato</a>
+<button class="mode" id="mode" type="button" aria-pressed="false">Cores claras</button>
+</div></nav></header>
+
+<style>
+.hero{background:var(--night);color:#fff;padding:72px 0 80px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:44px;align-items:center}
+.hero h1{font-size:clamp(36px,5vw,56px);font-weight:800}
+.hero h1 span{color:#ff5c77}
+.hero p{font-size:19px;color:#c9d5e4;margin:22px 0 30px;max-width:56ch}
+.hero .btn.o{color:#fff}.hero .btns{display:flex;flex-wrap:wrap;gap:12px}
+.panel{background:#0f2238;border:1px solid #22324a;border-radius:18px;padding:26px}
+.panel h3{font-size:16px;color:#b8c6d8;font-weight:600;margin-bottom:18px}
+.row{display:grid;grid-template-columns:120px minmax(0,1fr) 46px;gap:12px;align-items:center;margin:12px 0;font-size:15px}
+.trk{height:26px;background:#22324a;border-radius:7px;position:relative;overflow:hidden}
+.fill{height:100%;border-radius:7px;transition:width .5s ease,background .4s}
+.row b{font-variant-numeric:tabular-nums}
+.row .hire{font-size:12px;font-weight:700;color:#fff;background:#D7002F;border-radius:999px;padding:2px 8px;margin-left:6px;opacity:0;transition:opacity .3s}
+.row.hot .hire{opacity:1}
+.trk::after{content:"";position:absolute;top:0;bottom:0;left:85%;border-left:2px dashed #fff;opacity:.8}
+.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:14px;color:#b8c6d8;margin-top:16px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}}
+</style>
+<section class="hero"><div class="wrap">
+<div>
+<h1>Saiba quando sua equipe vai sobrecarregar. <span>Antes que aconteça.</span></h1>
+<p>O PPO transforma os processos da sua empresa em dados de capacidade: quanto trabalho cabe em cada função, quando ela chega ao limite e quem vira gargalo primeiro.</p>
+<div class="btns"><a class="btn" href="#contato">Quero um diagnóstico</a><a class="btn o" href="#metodo">Ver como funciona</a></div>
+</div>
+<div class="panel" aria-label="Simulação de ocupação por função conforme a frota cresce">
+<h3>Ocupação por função com <b id="fleet" style="color:#fff">10</b> motos na frota</h3>
+<div id="sim"></div>
+<div class="legend"><span><i style="border:2px dashed #fff"></i>85%: hora de contratar</span><span>100%: saturação</span></div>
+<p style="font-size:13px;color:#8fa3bc;margin:14px 0 0">Simulação ilustrativa com os limites do caso real.</p>
+</div></div>
+</div></section>
+
+<style>
+.rv{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}.rv.on{opacity:1;transform:none}
+.pain .grid,.gain .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:36px}
+.pain article,.gain article{background:var(--card);border-radius:14px;padding:22px}
+.pain article b,.gain article b{display:block;font-size:18px;margin-bottom:6px}
+.pain article span,.gain article span{color:var(--soft);font-size:16px}
+.pain article{border-top:5px solid var(--red)}
+@media(max-width:980px){.pain .grid,.gain .grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.pain .grid,.gain .grid{grid-template-columns:1fr}}
+</style>
+<section class="band pain"><div class="wrap rv">
+<h2>Uma equipe no limite é um risco que não aparece no balanço.</h2>
+<p class="lead" style="margin-top:16px">O risco não começa no limite. Ele cresce já no início da sobrecarga.</p>
+<div class="grid">
+<article><b>Falhas operacionais</b><span>Erros que viram processos judiciais, multas, perdas e retrabalho.</span></article>
+<article><b>Atendimento e cliente</b><span>Atrasos, reclamações e clientes que não voltam.</span></article>
+<article><b>Pessoas e clima</b><span>Desgaste, afastamentos, rotatividade e o custo de repor quem saiu.</span></article>
+<article><b>Imagem</b><span>A marca exposta pelos erros de uma operação no limite.</span></article>
+</div>
+</div></section>
+
+<style>
+.how{background:var(--night);color:#fff}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:40px;counter-reset:s}
+.steps div{background:#0f2238;border:1px solid #22324a;border-radius:14px;padding:24px;counter-increment:s}
+.steps div::before{content:counter(s);display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#D7002F;font-weight:800;font-size:20px;margin-bottom:14px}
+.steps b{display:block;font-size:20px;margin-bottom:6px}
+.steps span{color:#c9d5e4;font-size:16px}
+.how .lead{color:#c9d5e4}
+@media(max-width:980px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.steps{grid-template-columns:1fr}}
+</style>
+<section class="band how" id="metodo"><div class="wrap rv">
+<h2>Do chão da operação ao dado, em quatro passos.</h2>
+<p class="lead" style="margin-top:16px">Funciona para um departamento, uma equipe ou um processo específico.</p>
+<div class="steps">
+<div><b>Mapear</b><span>Desenhamos o fluxo do processo de ponta a ponta, junto com quem executa.</span></div>
+<div><b>Medir</b><span>Cada etapa ganha números: tempo, frequência e volume.</span></div>
+<div><b>Agrupar</b><span>As etapas são somadas por função e revelam a carga real de cada cargo.</span></div>
+<div><b>Simular</b><span>Projetamos o crescimento com gatilhos: 85% de ocupação é hora de agir, 100% é saturação.</span></div>
+</div>
+</div></section>
+
+<style>
+.case .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:44px;align-items:center}
+.case .bars{display:grid;gap:16px}
+.case .r{display:grid;grid-template-columns:130px minmax(0,1fr) 100px;gap:12px;align-items:center}
+.case .t{height:30px;background:var(--card);border-radius:8px;overflow:hidden}
+.case .t div{height:100%;background:var(--red);border-radius:8px}
+.chart{background:var(--card);border-radius:16px;padding:14px}
+.chart svg{width:100%;height:auto;display:block}
+.chart text{font:12px Inter,sans-serif;fill:var(--soft)}
+.chart .cl{fill:none;stroke-width:3.5;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.6s ease}
+.chart .pt{opacity:0;transition:opacity .4s}
+.chart.play .cl{stroke-dashoffset:0}.chart.play .pt{opacity:1}
+.case .res{margin-top:22px;background:var(--night);color:#fff;border-radius:14px;padding:20px 22px}
+@media(max-width:860px){.case .wrap{grid-template-columns:1fr}.case .r{grid-template-columns:100px minmax(0,1fr) 90px;font-size:15px}}
+</style>
+<style>
+.mf{background:var(--card)}
+.mf .head{display:flex;flex-wrap:wrap;gap:16px;align-items:end;justify-content:space-between}
+.mf .stage{margin-top:32px;background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:18px;overflow-x:auto}
+.mf svg{width:100%;min-width:720px;height:auto;display:block}
+.mf .bx{opacity:0;transform:translateY(10px);transform-box:fill-box;transition:opacity .45s ease,transform .45s ease}
+.mf .ln{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .5s ease}
+.mf .tg{opacity:0;transition:opacity .4s}
+.nt,.nt *{transition:none!important}
+.mf.play .bx{opacity:1;transform:none}.mf.play .ln{stroke-dashoffset:0}.mf.play .tg{opacity:1}
+.mf rect.b{fill:var(--bg);stroke-width:2.5}.mf rect.k{fill:#D7002F;stroke:#D7002F}
+.mf text{font:600 12.5px Inter,sans-serif;fill:var(--ink)}.mf text.r{font-weight:500;font-size:11px;fill:var(--soft)}
+.mf rect.k+text,.mf rect.k~text{fill:#fff}
+.mf .ln{fill:none;stroke:var(--soft);stroke-width:2}
+.mf .tg rect{fill:var(--night)}.mf .tg text{fill:#fff;font-size:11px;font-weight:600}
+.mf .keys{display:flex;flex-wrap:wrap;gap:16px;margin-top:14px;font-size:14px;color:var(--soft)}
+.mf .keys i{display:inline-block;width:14px;height:14px;border-radius:4px;border:2.5px solid;margin-right:6px;vertical-align:-2px}
+.mf button{min-height:44px;padding:0 18px;border-radius:10px;border:2px solid var(--ink);background:transparent;color:var(--ink);font:700 15px Inter,sans-serif;cursor:pointer}
+</style>
+<section class="band mf" id="macrofluxo"><div class="wrap">
+<div class="head"><div><h2>Veja um macrofluxo ganhando forma.</h2><p class="lead" style="margin-top:14px">Cada etapa entra com o responsável, o tempo e a frequência. É daí que sai a carga real de cada função.</p></div><button type="button" id="replay">Montar de novo</button></div>
+<div class="stage"><svg id="mfsvg" viewBox="0 0 1000 330" role="img" aria-label="Fluxo de locação com doze etapas em duas linhas, coloridas por função"></svg></div>
+<div class="keys"><span><i style="border-color:#3a8be0"></i>Comercial</span><span><i style="border-color:#e0a21c"></i>Administrativo</span><span><i style="border-color:#f0661c"></i>Operacional</span><span><i style="border-color:#D7002F;background:#D7002F"></i>Etapa crítica</span></div>
+</div></section>
+
+<section class="band case"><div class="wrap">
+<div>
+<h2>Caso real: uma operação de locação em implantação.</h2>
+<p class="lead" style="margin-top:16px">Com a frota inicial, o PPO mostrou até quantas unidades a equipe aguenta antes de cada função chegar a 85% de ocupação.</p>
+</div>
+<div>
+<div class="chart"><svg id="chart" viewBox="0 0 600 340" role="img" aria-label="Ocupação de cada função conforme a frota cresce: Operacional cruza 85% em 30 motos, Administrativo em 58 e Comercial em 68"></svg></div>
+<div class="res"><b>Resultado:</b> a equipe atual sustenta o crescimento até cerca de 30 unidades. A primeira contratação foi planejada antes da sobrecarga, não depois dela.</div>
+</div>
+</div></section>
+
+<style>
+.gain{background:var(--card)}.gain article{background:var(--bg);border:1px solid var(--line)}
+</style>
+<section class="band gain"><div class="wrap rv">
+<h2>Mais que prever sobrecarga: um raio-x da operação.</h2>
+<div class="grid">
+<article><b>Sobrecarga e subcarga</b><span>Quem está no limite e quem tem capacidade sobrando.</span></article>
+<article><b>Retrabalho</b><span>Tarefas refeitas e conferências duplicadas que podem deixar de existir.</span></article>
+<article><b>Ineficiência</b><span>Etapas que consomem tempo e não geram valor.</span></article>
+<article><b>Falhas de estrutura</b><span>Funções sobrepostas, responsabilidades sem dono e desvios de função.</span></article>
+</div>
+</div></section>
+
+<style>
+.nr .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:44px;align-items:start}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.chips span{border:2px solid var(--red);border-radius:999px;padding:8px 16px;font-weight:600;font-size:15px}
+.nr .note{font-size:15px;color:var(--soft);background:var(--card);border-radius:14px;padding:20px}
+@media(max-width:860px){.nr .wrap{grid-template-columns:1fr}}
+</style>
+<section class="band nr" id="nr1"><div class="wrap rv">
+<div>
+<h2>Evidência objetiva para a gestão de riscos psicossociais da NR-1.</h2>
+<p class="lead" style="margin-top:16px">O Gerenciamento de Riscos Ocupacionais deve incluir os fatores psicossociais. O guia do Ministério do Trabalho lista, entre eles, quatro que o PPO mede com dados:</p>
+<div class="chips"><span>Excesso de demandas</span><span>Baixa demanda</span><span>Baixa clareza de papel ou função</span><span>Má gestão de mudanças</span></div>
+</div>
+<p class="note">O PPO gera um diagnóstico datado para o inventário de riscos e o plano de ação do PGR. Ele complementa o PGR e o responsável técnico, e não substitui a avaliação completa dos riscos psicossociais, que inclui outros fatores, como assédio e relações de trabalho.</p>
+</div></section>
+
+<style>
+.cta{background:var(--night);color:#fff;text-align:center}
+.cta p{color:#c9d5e4;font-size:19px;margin:18px auto 30px;max-width:56ch}
+.cta .btns{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}.cta .btn.o{color:#fff}
+</style>
+<section class="band cta" id="contato"><div class="wrap">
+<h2>Vamos aonde o trabalho acontece.</h2>
+<p>Um projeto por vez, com dedicação exclusiva do início ao fim. Conte qual área ou processo preocupa você hoje.</p>
+<div class="btns"><a class="btn" href="https://www.linkedin.com/in/acaua-carvalho/">Falar com Acauã Carvalho</a><a class="btn o" href="index.html">Conhecer a CVS</a></div>
+</div></section>
+
+<footer><div class="wrap">
+<a class="brand" href="index.html"><span class="mark"><svg viewBox="18 20 84 90" width="22" height="24" aria-hidden="true"><path fill="#fff" fill-rule="evenodd" d="M20 22H100L60 108Z M46 48a14 14 0 1 0 28 0a14 14 0 1 0-28 0Z"/></svg></span><span><b>CVS</b><small>Gestão, Processos e Soluções em IA</small></span></a>
+<span>Um ciclo de melhoria que converge para uma única operação: a sua.</span>
+</div></footer>
+<script>{
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const roles=[{n:'Operacional',L:30,c:'#f0661c'},{n:'Administrativo',L:58,c:'#e0a21c'},{n:'Comercial',L:68,c:'#3a8be0'}];
+/* hero simulation */
+const sim=document.getElementById('sim'),fl=document.getElementById('fleet');
+sim.innerHTML=roles.map((r,i)=>`<div class="row" id="r${i}"><span>${r.n}</span><div class="trk"><div class="fill" style="background:${r.c}"></div></div><b><span class="v">0%</span><span class="hire">contratar</span></b></div>`).join('');
+const css=sim.ownerDocument.createElement('style');css.textContent='.row{grid-template-columns:120px minmax(0,1fr) 130px}';document.head.appendChild(css);
+let x=10,dir=1;
+const step=()=>{fl.textContent=x;roles.forEach((r,i)=>{const o=Math.round(85*x/r.L),row=document.getElementById('r'+i);row.querySelector('.fill').style.width=Math.min(o,100)+'%';row.querySelector('.fill').style.background=o>=100?'#D7002F':r.c;row.querySelector('.v').textContent=o+'%';row.classList.toggle('hot',o>=85)});};
+step();
+if(!reduce)setInterval(()=>{x+=dir*4;if(x>=74){x=74;dir=-1}if(x<=10){x=10;dir=1}step()},700);
+
+/* macrofluxo */
+const B=[['Apresentação',0,0],['Pré-cadastro',0,0],['Consulta de crédito',1,0],['Decisão de crédito',1,1],['Reserva da moto',2,0],['Emissão do contrato',1,0],
+['Assinatura digital',1,0],['Preparação da moto',2,0],['Vistoria de saída',2,0],['Entrega ao cliente',2,1],['Cobrança mensal',1,0],['Manutenção',2,0]];
+const RC=['#3a8be0','#e0a21c','#f0661c'],RN=['Comercial','Administrativo','Operacional'];
+const tags=['8 min · 120/mês','15 min · 90/mês','10 min · 60/mês','5 min · 60/mês','12 min · 30/mês','20 min · 30/mês','6 min · 30/mês','40 min · 30/mês','25 min · 30/mês','30 min · 30/mês','4 min · 300/mês','60 min · 10/mês'];
+const W=152,H=70,gx=163,pos=B.map((b,i)=>({x:10+(i%6)*gx,y:i<6?30:210}));
+let h='';
+pos.forEach((p,i)=>{if(i===5||i===B.length-1)return;const q=pos[i+1];const d=i===5?'':(q.y===p.y?`M${p.x+W} ${p.y+H/2}H${q.x}`:'');if(d)h+=`<path class="ln" pathLength="1" d="${d}" style="transition-delay:${i*0.32+0.25}s"/>`});
+h+=`<path class="ln" pathLength="1" d="M${pos[5].x+W/2} ${pos[5].y+H}V${pos[5].y+H+40}H${pos[6].x+W/2}V${pos[6].y}" style="transition-delay:${5*0.32+0.25}s"/>`;
+B.forEach((b,i)=>{const p=pos[i],k=b[2]?'k':'b';h+=`<g class="bx" style="transition-delay:${i*0.32}s"><rect class="${k}" x="${p.x}" y="${p.y}" width="${W}" height="${H}" rx="10" style="stroke:${b[2]?'#D7002F':RC[b[1]]}"/><text x="${p.x+12}" y="${p.y+28}">${b[0]}</text><text class="r" x="${p.x+12}" y="${p.y+52}">${RN[b[1]]}</text></g>`;
+h+=`<g class="tg" style="transition-delay:${B.length*0.32+0.3+i*0.08}s"><rect x="${p.x+8}" y="${p.y+H+6}" width="${W-16}" height="20" rx="10"/><text x="${p.x+W/2}" y="${p.y+H+20}" text-anchor="middle">${tags[i]}</text></g>`});
+document.getElementById('mfsvg').innerHTML=h;
+const mfS=document.getElementById('macrofluxo');
+const restart=el=>{el.classList.add('nt');el.classList.remove('play');void el.offsetWidth;el.classList.remove('nt');requestAnimationFrame(()=>requestAnimationFrame(()=>el.classList.add('play')))};
+const loops=new Map();
+const loop=(el,ms)=>{if(reduce||loops.has(el))return;loops.set(el,setInterval(()=>restart(el),ms))};
+document.getElementById('replay').addEventListener('click',()=>{restart(mfS);clearInterval(loops.get(mfS));loops.delete(mfS);loop(mfS,10000)});
+
+/* chart */
+const cw=600,ch=340,l=46,r=16,t=16,bt=40,X=v=>l+(cw-l-r)*v/100,Y=v=>t+(ch-t-bt)*(1-v/140);
+let g='';[0,20,40,60,80,100,120,140].forEach(v=>g+=`<line x1="${l}" x2="${cw-r}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${l-8}" y="${Y(v)+4}" text-anchor="end">${v}%</text>`);
+[0,20,40,60,80,100].forEach(v=>g+=`<text x="${X(v)}" y="${ch-18}" text-anchor="middle">${v}</text>`);
+g+=`<text x="${cw-r}" y="${ch-2}" text-anchor="end">motos na frota</text>`;
+g+=`<line x1="${l}" x2="${cw-r}" y1="${Y(85)}" y2="${Y(85)}" stroke="#e0a21c" stroke-dasharray="6 5" stroke-width="2"/><line x1="${l}" x2="${cw-r}" y1="${Y(100)}" y2="${Y(100)}" stroke="#D7002F" stroke-dasharray="3 4" stroke-width="2"/>`;
+g+=`<line x1="${X(10)}" x2="${X(10)}" y1="${t}" y2="${ch-bt}" stroke="var(--soft)" stroke-dasharray="3 4"/><text x="${X(10)+6}" y="${t+14}">frota atual: 10</text>`;
+roles.forEach((ro,i)=>{const xe=Math.min(100,140*ro.L/85);g+=`<path class="cl" pathLength="1" d="M${X(0)} ${Y(0)}L${X(xe)} ${Y(85*xe/ro.L)}" stroke="${ro.c}" style="transition-delay:${i*0.35}s"/>`;
+g+=`<g class="pt" style="transition-delay:${1.4+i*0.35}s"><circle cx="${X(ro.L)}" cy="${Y(85)}" r="7" fill="${ro.c}" stroke="#fff" stroke-width="2"/><text x="${X(ro.L)}" y="${Y(85)-14}" text-anchor="middle" style="font-weight:700;fill:var(--ink)">${ro.L}</text></g>`});
+g+=`<g transform="translate(${X(74)},${Y(48)})">`+roles.map((ro,i)=>`<rect x="0" y="${i*20}" width="14" height="4" y2="0" fill="${ro.c}" transform="translate(0,6)"/><text x="22" y="${i*20+12}" style="fill:var(--ink)">${ro.n}</text>`).join('')+'</g>';
+document.getElementById('chart').innerHTML=g;
+const chartBox=document.querySelector('.chart');
+
+/* reveal + triggers */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target;if(el.id==='macrofluxo'){el.classList.add('play');loop(el,10000)}else if(el.classList.contains('chart')){el.classList.add('play');loop(el,7000)}else el.classList.add('on');io.unobserve(el)}),{threshold:.25});
+document.querySelectorAll('.rv').forEach(el=>reduce?el.classList.add('on'):io.observe(el));
+if(reduce){mfS.classList.add('play');chartBox.classList.add('play')}else{io.observe(mfS);io.observe(chartBox)}
+}</script>
+<script>{
+const b=document.getElementById('mode'),r=document.documentElement;
+const set=on=>{r.classList.toggle('clean',on);b.textContent=on?'Cores originais':'Cores claras';b.setAttribute('aria-pressed',on)};
+let on=false;try{on=localStorage.getItem('cvs-clean')==='1'}catch(e){}set(on);
+b.addEventListener('click',()=>{on=!r.classList.contains('clean');set(on);try{localStorage.setItem('cvs-clean',on?'1':'0')}catch(e){}});
+}</script>
+</body>
+</html>
