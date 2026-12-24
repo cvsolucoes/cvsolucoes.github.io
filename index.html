@@ -66,20 +66,20 @@
 .hero .art svg *{transform-box:fill-box}
 .hero h1 em{font-style:normal}
 @media (prefers-reduced-motion:no-preference){
-.art.play .ln{stroke-dasharray:400;animation:hLn .9s cubic-bezier(.6,0,.2,1) calc(var(--i)*.08s) both}
-.art.play .cam{transform-origin:50% 0;animation:hCam .85s cubic-bezier(.2,.9,.25,1.15) both}
-.art.play .c1{animation-delay:.35s}.art.play .c2{animation-delay:.7s}.art.play .c3{animation-delay:1.05s}
-.art.play .furo{transform-origin:center;animation:hFuro .6s cubic-bezier(.3,1.6,.5,1) .85s both}
-.art.play .rot{animation:hRot .6s ease-out both}
-.art.play .r1{animation-delay:.75s}.art.play .r2{animation-delay:1.1s}.art.play .r3{transform-origin:center;animation:hIA 1s ease-out 1.45s both}
-.art.play .scan{animation:hScan 1.1s ease-in-out 1.7s both}
-.art.play .ponto{transform-origin:center;animation:hPonto .7s cubic-bezier(.5,0,.6,1.6) 1.6s both}
-.art.play .onda{transform-origin:center;animation:hOnda 1.2s ease-out 2.2s forwards}
-.art.play .op{animation:hOp .9s steps(14,end) 2.25s both}
-.hero.play h1 em{display:inline-block;animation:hPal .7s cubic-bezier(.2,.8,.2,1) calc(.05s + var(--w)*.06s) both}
-.hero.play h1 + p{animation:hSobe .8s ease-out .75s both}
-.hero.play .btns{animation:hSobe .8s ease-out 1s both}
-.hero.play .pill{animation:hPill .7s cubic-bezier(.3,1.4,.5,1) 1.3s both}
+.art.play .ln{stroke-dasharray:400;animation:hLn 1.62s cubic-bezier(.6,0,.2,1) calc(var(--i)*0.144s) both}
+.art.play .cam{transform-origin:50% 0;animation:hCam 1.53s cubic-bezier(.2,.9,.25,1.15) both}
+.art.play .c1{animation-delay:0.63s}.art.play .c2{animation-delay:1.26s}.art.play .c3{animation-delay:1.89s}
+.art.play .furo{transform-origin:center;animation:hFuro 1.08s cubic-bezier(.3,1.6,.5,1) 1.53s both}
+.art.play .rot{animation:hRot 1.08s ease-out both}
+.art.play .r1{animation-delay:1.35s}.art.play .r2{animation-delay:1.98s}.art.play .r3{transform-origin:center;animation:hIA 1.8s ease-out 2.61s both}
+.art.play .scan{animation:hScan 1.98s ease-in-out 3.06s both}
+.art.play .ponto{transform-origin:center;animation:hPonto 1.26s cubic-bezier(.5,0,.6,1.6) 2.88s both}
+.art.play .onda{transform-origin:center;animation:hOnda 2.16s ease-out 3.96s forwards}
+.art.play .op{animation:hOp 1.62s steps(14,end) 4.05s both}
+.hero.play h1 em{display:inline-block;animation:hPal 1.26s cubic-bezier(.2,.8,.2,1) calc(0.09s + var(--w)*0.108s) both}
+.hero.play h1 + p{animation:hSobe 1.44s ease-out 1.35s both}
+.hero.play .btns{animation:hSobe 1.44s ease-out 1.8s both}
+.hero.play .pill{animation:hPill 1.26s cubic-bezier(.3,1.4,.5,1) 2.34s both}
 }
 @keyframes hLn{from{stroke-dashoffset:400;opacity:0}to{stroke-dashoffset:0;opacity:1}}
 @keyframes hCam{0%{opacity:0;transform:translateY(-46px) scaleY(.2);filter:blur(6px)}60%{filter:blur(0)}100%{transform:none}}
